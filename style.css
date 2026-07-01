@@ -1,0 +1,146 @@
+/* ==========================================================================
+   VARIÁVEIS DE ESTILO (Design System com Suporte a Temas)
+   ========================================================================== */
+:root {
+    /* Tema Claro (Padrão) */
+    --cor-principal: #183C63;
+    --cor-secundaria: #00adb5;
+    --bg-body: #f7fafc;
+    --bg-card: #ffffff;
+    --texto-principal: #2d3748;
+    --texto-mutado: #718096;
+    --sombra-card: rgba(0, 0, 0, 0.15);
+}
+
+/* [01:16] Variáveis sobrescritas para o Tema Escuro */
+.tema-escuro {
+    --bg-body: #1a202c;
+    --bg-card: #2d3748;
+    --texto-principal: #f7fafc;
+    --texto-mutado: #a0aec0;
+    --sombra-card: rgba(0, 0, 0, 0.4);
+}
+
+/* [02:02] Implementando efeito de transição global suave */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: background-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+}
+
+body {
+    max-width: 100vw;
+    overflow-x: hidden;
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--texto-principal);
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   HEADER & BOTÃO DE TEMA
+   ========================================================================== */
+.main-header {
+    background-color: var(--cor-principal);
+    padding: 1.2rem 2rem;
+}
+
+.header-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    font-size: 1.5rem;
+}
+
+.logo span {
+    color: var(--cor-secundaria);
+}
+
+/* Estilo padrão do botão de tema */
+.btn-tema-escuro {
+    background-color: white;
+    color: var(--cor-principal);
+    border: none;
+    padding: 0.6rem 1.2rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* [01:16] Ajustando o botão no modo escuro para não sumir no fundo */
+.tema-escuro .btn-tema-escuro {
+    background-color: var(--cor-secundaria);
+    color: white;
+}
+
+/* ==========================================================================
+   LAYOUT FLEXBOX E CARDS
+   ========================================================================== */
+.blog-container {
+    max-width: 1100px;
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+}
+
+.posts-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+}
+
+/* [03:17] Adicionando sombra e removendo as bordas dos artigos */
+.post-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    
+    background-color: var(--bg-card);
+    border-radius: 8px;
+    overflow: hidden;
+    padding: 1.5rem;
+    gap: 1rem;
+    
+    /* Configuração Flexbox */
+    flex: 1 1 300px;
+    max-width: 350px;
+    
+    /* Substituição da borda simples por Sombra Realista (Efeito flutuante) */
+    box-shadow: 0 4px 10px var(--sombra-card);
+}
+
+.card-image {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+.card-content h2 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.card-content p {
+    font-size: 0.95rem;
+    color: var(--texto-mutado);
+}
+
+/* ==========================================================================
+   RODAPÉ
+   ========================================================================== */
+.main-footer {
+    text-align: center;
+    padding: 2rem;
+    margin-top: 4rem;
+    font-size: 0.9rem;
+    color: var(--texto-mutado);
+}
